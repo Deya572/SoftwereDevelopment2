@@ -6,20 +6,24 @@ using System.Threading.Tasks;
 
 namespace TodoManager
 {
-    internal class TodoSurvice
+    internal class TodoService
     {
-        private readonly List<TodoItem> todos = new List<TodoItem>();
-        private static int nextId = 1;
+        private readonly TodoStorage storage;
 
-        public List<TodoItem> GetAll()
+        public TodoService(TodoStorage storage)
         {
-            return todos;
+            this.storage = storage;
+        }
+
+        public IReadOnlyList<TodoItem> GetAll()
+        {
+            return storage.Todos;
         }
 
         public TodoItem FindById(int id)
         {
 
-            foreach (TodoItem t in todos)
+            foreach (TodoItem t in storage.Todos)
             {
                 if (t.Id == id)
                 {
@@ -32,9 +36,9 @@ namespace TodoManager
         }
         public void Add(string title, string description, DateTime dueDate)
         {
-            TodoItem todoItem = new TodoItem(nextId, title, description, dueDate);
-            todos.Add(todoItem);
-            nextId++;
+            TodoItem todoItem = new TodoItem(storage.NextId, title, description, dueDate);
+            storage.Todos.Add(todoItem);
+            storage.NextId++;
         }
 
         public void Complite(int id)
@@ -53,7 +57,7 @@ namespace TodoManager
 
             if (deleteTask == null)
                 throw new ArgumentException("Nqma takava zadacha sus takova Id");
-            todos.Remove(deleteTask);
+            storage.Todos.Remove(deleteTask);
         }
     }
 }
