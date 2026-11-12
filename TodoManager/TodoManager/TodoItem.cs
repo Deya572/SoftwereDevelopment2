@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
 namespace TodoManager
 {
@@ -13,6 +14,7 @@ namespace TodoManager
         private DateTime dueDate;
         private bool isCompleted;
 
+        [JsonInclude]
         public int Id { get; private set; }
         public string Title
         {
@@ -43,6 +45,12 @@ namespace TodoManager
                 dueDate = value;
             }
         }
+
+        
+
+        public TodoItem() { }
+
+        [JsonInclude]
         public bool IsCompleted
         {
             get
@@ -67,6 +75,8 @@ namespace TodoManager
             IsCompleted = false;
 
         }
+
+        
 
         public void Completed()
         {

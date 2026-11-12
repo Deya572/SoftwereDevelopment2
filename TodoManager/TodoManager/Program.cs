@@ -8,10 +8,11 @@ namespace TodoManager
      //static TodoService service = new TodoService();
         static void Main(string[] args)
         {
-            TodoStorage storage = new TodoStorage();
+            Storage storage = new Storage("todos.json");
             TodoService service = new TodoService(storage);
             while (true)
             {
+                Menu();
                 string choice = Console.ReadLine();
                 try
                 {
