@@ -8,7 +8,7 @@ using System.Text.Json.Serialization;
 
 namespace TodoManager
 {
-    internal class TodoItem
+    public class TodoItem
     {
         private string title;
         private DateTime dueDate;
@@ -24,7 +24,7 @@ namespace TodoManager
             }
             set
             {
-                if (string.IsNullOrWhiteSpace(value))
+                if (string.IsNullOrWhiteSpace(value) || value.Trim().Length < 3)
                     throw new ArgumentException("Заглавието е задължително");
 
                 title = value;
@@ -39,18 +39,26 @@ namespace TodoManager
             }
             set
             {
-                if (value < DateTime.Today)
-                    throw new ArgumentException("Крайната дата не трябва да е в миналото");
+               
 
                 dueDate = value;
             }
         }
 
-        
+        [JsonConstructor]
+        public TodoItem(int id,string title,string description, DateTime dueDate, bool isCompleted) {
 
-        public TodoItem() { }
+            if (id <= 0)
+                throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
 
-        [JsonInclude]
+            Id = id;
+            Title = title;
+            Description = description;
+            DueDate = dueDate;
+            IsCompleted = isCompleted;
+        }
+
+     
         public bool IsCompleted
         {
             get
@@ -63,10 +71,22 @@ namespace TodoManager
             }
         }
 
+        public string Status
+        {
+            get
+            {
+                if (isCompleted) return "Завършена";
+                else if (DueDate.Date < DateTime.Today) return "Просрочена";
+                else return "Незавършена";
+            }
+        }
         public TodoItem(int id, string title, string description, DateTime dueDate)
         {
             if (id <= 0)
                 throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
+
+            if (dueDate.Date < DateTime.Today)
+                throw new ArgumentException("Крайната дата не трябва да е в миналото");
 
             Id = id;
             Title = title;
@@ -89,9 +109,9 @@ namespace TodoManager
 
         public override string ToString()
         {
-            var status = IsCompleted ? "Завършена" : "Незавършена";
+           // var status = IsCompleted ? "Завършена" : "Незавършена";
 
-            return $"{Id}. {Title} | {Description} | {DueDate:d} | {status}";
+            return $"{Id}. {Title} | {Description} | {DueDate:d} | {Status}";
         }
 
 
